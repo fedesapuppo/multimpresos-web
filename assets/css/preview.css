@@ -1,0 +1,131 @@
+/* Multimpresos — páginas de vista previa */
+
+.aviso {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: .95rem;
+}
+
+.pv-head { background: var(--paper-2); padding: clamp(32px, 6vw, 56px) 0 clamp(24px, 4vw, 36px); }
+.pv-head p { color: var(--muted); max-width: 62ch; }
+.pv-head p:last-of-type { margin-bottom: 0; }
+
+.pv-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pv-nav a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .92rem;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+}
+.pv-nav a:hover { border-color: var(--blue); color: var(--blue-dark); }
+.pv-nav a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.linea { padding: clamp(36px, 6vw, 60px) 0 0; }
+.linea > .wrap > h2 { text-transform: none; }
+
+.fam {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 0 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.fam > summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 1.15rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.fam > summary::-webkit-details-marker { display: none; }
+.fam > summary::after { content: "+"; color: var(--blue); font-size: 1.4rem; line-height: 1; }
+.fam[open] > summary::after { content: "–"; }
+.fam__lead { color: var(--muted); margin: 12px 0 0; }
+.fam__specs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; }
+.fam__specs li { color: var(--muted); font-size: .95rem; padding-left: 18px; position: relative; }
+.fam__specs li::before { content: "·"; position: absolute; left: 6px; color: var(--blue); font-weight: 800; }
+.fam__specs b { color: var(--text); }
+
+.tabla-caja { overflow-x: auto; }
+
+.tabla { width: 100%; min-width: 420px; border-collapse: collapse; margin-top: 16px; font-size: .95rem; }
+.tabla caption { text-align: left; color: var(--muted); font-size: .85rem; padding-bottom: 8px; }
+.tabla th, .tabla td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabla th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tabla td:nth-child(2), .tabla th:nth-child(2) { text-align: right; white-space: nowrap; }
+.tabla td:nth-child(3), .tabla th:nth-child(3) { white-space: nowrap; }
+
+.falta { color: var(--pink); font-weight: 700; }
+
+.form { display: grid; gap: 16px; max-width: 620px; }
+.form label { display: grid; gap: 6px; font-weight: 700; color: var(--ink); font-size: .95rem; }
+.form select,
+.form input,
+.form textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.form select:focus-visible,
+.form input:focus-visible,
+.form textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.form small { font-weight: 400; color: var(--muted); }
+
+.resumen {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  padding: 14px 16px;
+  white-space: pre-wrap;
+  font-size: .95rem;
+  margin: 0;
+}
+
+.linea-tiempo { list-style: none; margin: 20px 0 0; padding: 0; }
+.linea-tiempo li {
+  position: relative;
+  padding: 0 0 20px 30px;
+  border-left: 2px solid var(--line);
+}
+.linea-tiempo li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.linea-tiempo li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+.linea-tiempo .hecho::before { background: var(--blue); border-color: var(--blue); }
+.linea-tiempo .actual::before { background: var(--yellow); border-color: var(--yellow); }
+.linea-tiempo b { display: block; color: var(--ink); }
+.linea-tiempo span { color: var(--muted); font-size: .9rem; }
+
+.faq { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.faq p { margin: 10px 0 0; color: var(--muted); }
+.faq p:last-child { margin-bottom: 0; }
+
+.pv-foot { background: var(--ink); color: rgba(255, 255, 255, .68); padding: 28px 0; font-size: .92rem; }
+.pv-foot a { color: #fff; }
